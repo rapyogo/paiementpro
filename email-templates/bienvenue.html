@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"></head>
+<body style="margin:0;padding:0;background-color:#f4f5f7;font-family:Inter, system-ui, -apple-system, sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table width="600" style="max-width:100%;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 24px rgba(0,0,0,0.04);">
+
+          <!-- Header gradient -->
+          <tr>
+            <td style="padding:40px 40px 32px;background:linear-gradient(135deg, #5e6ad2 0%, #828fff 100%);text-align:center;">
+              <img src="{{logo_url}}" alt="{{company_name}}" width="56" style="border-radius:50%;display:block;margin:0 auto 16px;">
+              <h1 style="color:#ffffff;font-size:24px;font-weight:600;margin:0;letter-spacing:-0.3px;">Bienvenue, {{client_nom}} ! 🎉</h1>
+              <p style="color:rgba(255,255,255,0.9);font-size:16px;margin:8px 0 0;">Nous sommes ravis de vous compter parmi nos clients.</p>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:32px 40px;">
+              <p style="font-size:16px;color:#1e1f21;line-height:1.6;margin:0 0 16px;">Bonjour <strong>{{client_nom}}</strong>,</p>
+              <p style="font-size:15px;color:#62666d;line-height:1.7;margin:0 0 24px;">
+                Votre compte a été créé avec succès chez <strong>{{company_name}}</strong>. 
+                Vous pouvez dès maintenant suivre vos projets, consulter vos factures et 
+                effectuer vos paiements en ligne en toute simplicité.
+              </p>
+
+              <!-- Features grid -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:24px;">
+                <tr>
+                  <td width="33%" style="padding:16px 12px;background:#f8f9fb;border-radius:8px;text-align:center;">
+                    <div style="font-size:28px;margin-bottom:6px;">📋</div>
+                    <div style="font-size:13px;color:#62666d;font-weight:500;">Suivez vos projets</div>
+                    <div style="font-size:11px;color:#8a8f98;margin-top:2px;">En temps réel</div>
+                  </td>
+                  <td width="4%"></td>
+                  <td width="33%" style="padding:16px 12px;background:#f8f9fb;border-radius:8px;text-align:center;">
+                    <div style="font-size:28px;margin-bottom:6px;">💳</div>
+                    <div style="font-size:13px;color:#62666d;font-weight:500;">Payez en ligne</div>
+                    <div style="font-size:11px;color:#8a8f98;margin-top:2px;">Carte ou Mobile Money</div>
+                  </td>
+                  <td width="4%"></td>
+                  <td width="33%" style="padding:16px 12px;background:#f8f9fb;border-radius:8px;text-align:center;">
+                    <div style="font-size:28px;margin-bottom:6px;">📄</div>
+                    <div style="font-size:13px;color:#62666d;font-weight:500;">Recevez vos factures</div>
+                    <div style="font-size:11px;color:#8a8f98;margin-top:2px;">PDF + lien paiement</div>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- CTA -->
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center">
+                    <a href="{{dashboard_url}}" style="display:inline-block;background:#5e6ad2;color:#ffffff;text-decoration:none;padding:14px 32px;border-radius:8px;font-size:15px;font-weight:500;">
+                      Accéder à mon espace →
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="font-size:14px;color:#62666d;line-height:1.6;margin:24px 0 0;">
+                À très bientôt,<br>
+                <strong>L'équipe {{company_name}}</strong>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:24px 40px;background:#f8f9fb;text-align:center;border-top:1px solid #eef0f2;">
+              <p style="font-size:13px;color:#8a8f98;margin:0 0 4px;">{{company_name}} · {{company_address}}</p>
+              <p style="font-size:12px;color:#8a8f98;margin:0;">
+                Ce message a été envoyé à {{client_email}} · 
+                <a href="{{unsubscribe_url}}" style="color:#8a8f98;text-decoration:underline;">Se désabonner</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

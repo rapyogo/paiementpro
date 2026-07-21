@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"></head>
+<body style="margin:0;padding:0;background-color:#f4f5f7;font-family:Inter, system-ui, -apple-system, sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table width="600" style="max-width:100%;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+          <tr>
+            <td style="padding:40px 40px 24px;background:linear-gradient(135deg, #5e6ad2 0%, #828fff 100%);text-align:center;">
+              <div style="font-size:48px;margin-bottom:8px;">🎉</div>
+              <h1 style="color:#ffffff;font-size:22px;font-weight:600;margin:0;">Projet terminé !</h1>
+              <p style="color:rgba(255,255,255,0.9);font-size:14px;margin:4px 0 0;">{{projet_nom}}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px 40px;">
+              <p style="font-size:16px;color:#1e1f21;margin:0 0 16px;">Bonjour <strong>{{client_nom}}</strong>,</p>
+              <p style="font-size:15px;color:#62666d;line-height:1.7;margin:0 0 20px;">
+                Votre projet <strong>{{projet_nom}}</strong> est officiellement terminé ! 🎉
+              </p>
+
+              <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f9fb;border-radius:10px;margin-bottom:24px;">
+                <tr>
+                  <td style="padding:20px;">
+                    <table width="100%" cellpadding="0" cellspacing="0">
+                      <tr><td style="padding:6px 0;"><span style="font-size:14px;color:#8a8f98;">📅 Date de livraison</span></td><td style="text-align:right;"><span style="font-size:14px;color:#1e1f21;font-weight:500;">{{date_livraison}}</span></td></tr>
+                      <tr><td style="padding:6px 0;"><span style="font-size:14px;color:#8a8f98;">📦 Durée totale</span></td><td style="text-align:right;"><span style="font-size:14px;color:#1e1f21;font-weight:500;">{{duree_projet}}</span></td></tr>
+                      <tr><td style="padding:6px 0;"><span style="font-size:14px;color:#8a8f98;">📋 Livrables</span></td><td style="text-align:right;"><span style="font-size:14px;color:#1e1f21;font-weight:500;">{{livrables_count}}</span></td></tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="font-size:14px;color:#62666d;line-height:1.6;margin:0 0 24px;">
+                Nous espérons que le résultat est à la hauteur de vos attentes. 
+                N'hésitez pas à nous donner votre avis — il nous aide à nous améliorer !
+              </p>
+
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center" style="padding-bottom:8px;">
+                    <a href="{{lien_projet}}" style="display:inline-block;background:#5e6ad2;color:#ffffff;text-decoration:none;padding:12px 28px;border-radius:8px;font-size:15px;font-weight:500;">
+                      👉 Voir le projet
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center">
+                    <a href="{{lien_avis}}" style="display:inline-block;background:transparent;color:#5e6ad2;text-decoration:none;padding:10px 24px;border-radius:8px;font-size:14px;font-weight:500;border:1px solid #5e6ad2;">
+                      ⭐ Donner mon avis
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="font-size:14px;color:#62666d;margin:24px 0 0;line-height:1.6;">
+                Merci infiniment pour votre confiance !<br>
+                <strong>L'équipe {{company_name}}</strong>
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:20px 40px;background:#f8f9fb;text-align:center;border-top:1px solid #eef0f2;">
+              <p style="font-size:12px;color:#8a8f98;margin:0;">
+                {{company_name}} · <a href="mailto:{{company_email}}" style="color:#5e6ad2;">{{company_email}}</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaiementPro — Maquette Haute Fidélité</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ===== DESIGN TOKENS ===== */
+:root {
+  --purple: #5e6ad2;
+  --purple-hover: #828fff;
+  --purple-light: rgba(94,106,210,0.12);
+  --purple-glow: rgba(94,106,210,0.25);
+  --navy: #061b31;
+  --bg-deep: #08090a;
+  --bg-panel: #0f1011;
+  --bg-surface: #191a1b;
+  --bg-elevated: #1e1f21;
+  --bg-card: rgba(255,255,255,0.02);
+  --bg-hover: rgba(255,255,255,0.04);
+  --border-subtle: rgba(255,255,255,0.05);
+  --border-default: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.12);
+  --text-primary: #f7f8f8;
+  --text-secondary: #d0d6e0;
+  --text-tertiary: #8a8f98;
+  --text-muted: #62666d;
+  --success: #10b981;
+  --success-bg: rgba(16,185,129,0.12);
+  --warning: #f59e0b;
+  --warning-bg: rgba(245,158,11,0.12);
+  --danger: #ef4444;
+  --danger-bg: rgba(239,68,68,0.12);
+  --info: #3b82f6;
+  --info-bg: rgba(59,130,246,0.12);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --shadow-card: rgba(0,0,0,0.2) 0px 0px 0px 1px;
+  --transition: 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg-deep); color: var(--text-primary); min-height: 100vh; font-feature-settings: 'cv01','ss03'; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; font-feature-settings: inherit; }
+input, select, textarea { font-family: inherit; font-feature-settings: inherit; }
+
+/* ===== LAYOUT ===== */
+.app { display: flex; min-height: 100vh; }
+
+/* ===== SIDEBAR ===== */
+.sidebar { width: 260px; background: var(--bg-panel); border-right: 1px solid var(--border-default); padding: 0; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.sidebar-logo { padding: 20px 20px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--border-subtle); }
+.sidebar-logo .logo-icon { width: 32px; height: 32px; background: linear-gradient(135deg, var(--purple), #7170ff); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.sidebar-logo .logo-text { font-size: 18px; font-weight: 600; letter-spacing: -0.3px; color: var(--text-primary); }
+.sidebar-logo .logo-badge { font-size: 9px; background: var(--purple-light); color: var(--purple-hover); padding: 1px 6px; border-radius: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.sidebar-nav { padding: 12px 12px; flex: 1; }
+.nav-section { margin-bottom: 24px; }
+.nav-section-title { font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.6px; padding: 0 12px; margin-bottom: 6px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: var(--radius-md); font-size: 14px; font-weight: 400; color: var(--text-secondary); transition: var(--transition); margin-bottom: 1px; text-decoration: none; }
+.nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+.nav-item.active { background: var(--purple-light); color: var(--purple-hover); font-weight: 500; }
+.nav-item .nav-icon { width: 20px; text-align: center; font-size: 16px; flex-shrink: 0; }
+.nav-item .nav-count { margin-left: auto; background: var(--bg-surface); color: var(--text-tertiary); font-size: 11px; padding: 1px 7px; border-radius: 10px; font-weight: 500; min-width: 20px; text-align: center; }
+.nav-item.active .nav-count { background: rgba(94,106,210,0.2); color: var(--purple-hover); }
+
+.sidebar-user { padding: 12px; border-top: 1px solid var(--border-subtle); display: flex; align-items: center; gap: 10px; }
+.sidebar-user .avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), #7170ff); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; }
+.sidebar-user .user-info { flex: 1; }
+.sidebar-user .user-name { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.sidebar-user .user-plan { font-size: 11px; color: var(--text-tertiary); }
+
+/* ===== MAIN CONTENT ===== */
+.main { flex: 1; min-width: 0; padding: 0; }
+.main-header { padding: 24px 32px 16px; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; }
+.main-header-left h1 { font-size: 24px; font-weight: 500; letter-spacing: -0.3px; color: var(--text-primary); }
+.main-header-left p { font-size: 14px; color: var(--text-tertiary); margin-top: 2px; }
+.main-header-right { display: flex; align-items: center; gap: 12px; }
+
+/* ===== BUTTONS ===== */
+.btn { padding: 8px 16px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; transition: var(--transition); display: inline-flex; align-items: center; gap: 6px; }
+.btn-primary { background: var(--purple); color: #fff; }
+.btn-primary:hover { background: var(--purple-hover); }
+.btn-ghost { background: transparent; color: var(--text-secondary); border: 1px solid var(--border-default); }
+.btn-ghost:hover { background: var(--bg-hover); color: var(--text-primary); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-sm { padding: 4px 10px; font-size: 12px; border-radius: var(--radius-sm); }
+.btn-icon { width: 36px; height: 36px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 18px; background: transparent; color: var(--text-tertiary); border: 1px solid var(--border-default); }
+.btn-icon:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+/* ===== CARDS ===== */
+.card { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 20px; }
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.card-title { font-size: 16px; font-weight: 500; color: var(--text-primary); }
+.card-subtitle { font-size: 13px; color: var(--text-tertiary); }
+
+/* ===== STATS ===== */
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding: 24px 32px; }
+.stat-card { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 20px; transition: var(--transition); }
+.stat-card:hover { background: var(--bg-surface); }
+.stat-card .stat-label { font-size: 13px; color: var(--text-tertiary); margin-bottom: 6px; }
+.stat-card .stat-value { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; color: var(--text-primary); }
+.stat-card .stat-value .currency { font-size: 16px; font-weight: 400; color: var(--text-tertiary); }
+.stat-card .stat-change { font-size: 12px; margin-top: 4px; }
+.stat-card .stat-change.up { color: var(--success); }
+.stat-card .stat-change.down { color: var(--danger); }
+.stat-card .stat-icon { float: right; width: 40px; height: 40px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.stat-card .stat-icon.purple { background: var(--purple-light); color: var(--purple-hover); }
+.stat-card .stat-icon.green { background: var(--success-bg); color: var(--success); }
+.stat-card .stat-icon.yellow { background: var(--warning-bg); color: var(--warning); }
+.stat-card .stat-icon.blue { background: var(--info-bg); color: var(--info); }
+
+/* ===== CONTENT SECTIONS ===== */
+.content-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; padding: 0 32px 32px; }
+.content-full { padding: 0 32px 32px; }
+
+/* ===== TABLE ===== */
+.table-container { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th { font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border-subtle); }
+.table td { font-size: 13px; color: var(--text-secondary); padding: 12px; border-bottom: 1px solid var(--border-subtle); }
+.table tr:last-child td { border: none; }
+.table tr:hover td { background: var(--bg-hover); }
+.table .client-name { font-weight: 500; color: var(--text-primary); }
+.table .amount { font-weight: 500; color: var(--text-primary); text-align: right; }
+
+/* ===== BADGES ===== */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 9999px; font-size: 11px; font-weight: 500; }
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+.badge-info { background: var(--info-bg); color: var(--info); }
+.badge-neutral { background: var(--bg-surface); color: var(--text-tertiary); }
+.badge-purple { background: var(--purple-light); color: var(--purple-hover); }
+
+/* ===== ACTIVITY LIST ===== */
+.activity-list { list-style: none; }
+.activity-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+.activity-item:last-child { border: none; }
+.activity-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+.activity-dot.green { background: var(--success); }
+.activity-dot.blue { background: var(--info); }
+.activity-dot.yellow { background: var(--warning); }
+.activity-dot.purple { background: var(--purple); }
+.activity-content { flex: 1; }
+.activity-text { font-size: 13px; color: var(--text-secondary); }
+.activity-text strong { color: var(--text-primary); font-weight: 500; }
+.activity-time { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+
+/* ===== INVOICE STATUS ===== */
+.invoice-status { display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* ===== SECTION TABS ===== */
+.tabs { display: flex; gap: 4px; margin-bottom: 20px; background: var(--bg-surface); border-radius: var(--radius-md); padding: 2px; width: fit-content; }
+.tab { padding: 6px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; color: var(--text-tertiary); transition: var(--transition); }
+.tab:hover { color: var(--text-secondary); }
+.tab.active { background: var(--bg-elevated); color: var(--text-primary); }
+
+/* ===== FORM ===== */
+.input-group { margin-bottom: 16px; }
+.input-label { display: block; font-size: 13px; font-weight: 500; color: var(--text-secondary); margin-bottom: 4px; }
+.input { width: 100%; padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: transparent; color: var(--text-primary); font-size: 14px; transition: var(--transition); }
+.input:focus { outline: none; border-color: var(--purple); box-shadow: 0 0 0 3px var(--purple-light); }
+.input::placeholder { color: var(--text-muted); }
+select.input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a8f98' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 32px; }
+
+/* ===== INVOICE FORM ===== */
+.invoice-form { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.form-section { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 24px; }
+.form-section h3 { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 16px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ===== LINE ITEMS TABLE ===== */
+.line-items { margin-top: 16px; }
+.line-item-row { display: grid; grid-template-columns: 3fr 1fr 1fr 1fr 40px; gap: 8px; align-items: center; margin-bottom: 8px; }
+.line-item-row input { padding: 6px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-default); background: transparent; color: var(--text-primary); font-size: 13px; }
+.line-item-row input:focus { outline: none; border-color: var(--purple); }
+.line-item-row .remove-btn { width: 36px; height: 36px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 16px; }
+.line-item-row .remove-btn:hover { background: var(--danger-bg); color: var(--danger); }
+
+/* ===== PAYMENT LINK ===== */
+.payment-link-preview { background: linear-gradient(135deg, rgba(94,106,210,0.08), rgba(113,112,255,0.05)); border: 1px solid var(--purple-light); border-radius: var(--radius-xl); padding: 24px; text-align: center; }
+.payment-link-preview .amount-display { font-size: 48px; font-weight: 700; letter-spacing: -2px; color: var(--text-primary); margin: 8px 0; }
+.payment-link-preview .amount-display .currency { font-size: 24px; font-weight: 400; color: var(--text-tertiary); }
+.payment-link-preview .link-field { display: flex; align-items: center; gap: 8px; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 8px 12px; margin: 16px 0; }
+.payment-link-preview .link-field input { flex: 1; background: transparent; border: none; color: var(--text-primary); font-size: 13px; }
+.payment-link-preview .link-field input:focus { outline: none; }
+.qr-placeholder { width: 120px; height: 120px; margin: 12px auto; background: var(--bg-surface); border: 2px dashed var(--border-default); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 12px; }
+
+/* ===== PROJECT ===== */
+.project-progress { margin: 12px 0; }
+.progress-bar { height: 6px; background: var(--bg-surface); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--purple), var(--purple-hover)); transition: width 0.5s ease; }
+.progress-steps { display: flex; justify-content: space-between; margin-top: 24px; position: relative; }
+.progress-steps::before { content: ''; position: absolute; top: 12px; left: 0; right: 0; height: 2px; background: var(--border-subtle); z-index: 0; }
+.step { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; z-index: 1; }
+.step-dot { width: 24px; height: 24px; border-radius: 50%; background: var(--bg-surface); border: 2px solid var(--border-default); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: var(--text-muted); }
+.step.completed .step-dot { background: var(--success); border-color: var(--success); color: #fff; }
+.step.current .step-dot { background: var(--purple); border-color: var(--purple); color: #fff; box-shadow: 0 0 0 4px var(--purple-light); }
+.step-label { font-size: 10px; color: var(--text-tertiary); text-align: center; max-width: 60px; }
+.step.completed .step-label, .step.current .step-label { color: var(--text-primary); }
+
+/* ===== SETTINGS SIDEBAR ===== */
+.settings-layout { display: grid; grid-template-columns: 220px 1fr; gap: 32px; }
+.settings-nav { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 8px; }
+.settings-nav-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--radius-md); font-size: 13px; color: var(--text-secondary); transition: var(--transition); }
+.settings-nav-item:hover { background: var(--bg-hover); color: var(--text-primary); }
+.settings-nav-item.active { background: var(--purple-light); color: var(--purple-hover); font-weight: 500; }
+.color-swatches { display: flex; gap: 8px; margin: 8px 0; }
+.color-swatch { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--border-subtle); cursor: pointer; transition: var(--transition); }
+.color-swatch:hover, .color-swatch.active { border-color: var(--text-primary); transform: scale(1.1); }
+
+/* ===== EMAIL TEMPLATES ===== */
+.email-template-card { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-xl); padding: 20px; display: flex; align-items: center; gap: 16px; transition: var(--transition); }
+.email-template-card:hover { background: var(--bg-surface); }
+.email-template-card .template-icon { width: 40px; height: 40px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.email-template-card .template-info { flex: 1; }
+.email-template-card .template-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+.email-template-card .template-desc { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+.email-template-card .template-stats { display: flex; gap: 12px; margin-top: 4px; }
+.email-template-card .template-stats span { font-size: 11px; color: var(--text-muted); }
+
+/* ===== WORKFLOW EDITOR ===== */
+.workflow-canvas { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius-xl); min-height: 300px; padding: 24px; position: relative; }
+.workflow-node { background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-lg); padding: 12px 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; max-width: 300px; }
+.workflow-node .node-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.workflow-node .node-label { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+.workflow-node .node-status { margin-left: auto; }
+.workflow-arrow { display: flex; align-items: center; padding: 4px 0 4px 40px; color: var(--text-muted); font-size: 12px; gap: 8px; }
+
+/* ===== NOTIFICATIONS PANEL ===== */
+.notif-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-subtle); }
+.notif-item:last-child { border: none; }
+.notif-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+.notif-content { flex: 1; }
+.notif-text { font-size: 13px; color: var(--text-secondary); }
+.notif-text strong { color: var(--text-primary); font-weight: 500; }
+.notif-time { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+/* ===== MOCKUP LABELS ===== */
+.mockup-label { position: fixed; bottom: 12px; right: 12px; background: var(--bg-surface); border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 6px 12px; font-size: 11px; color: var(--text-muted); z-index: 100; display: flex; align-items: center; gap: 6px; }
+.mockup-label .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } .content-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .stats-grid { grid-template-columns: 1fr; } .invoice-form { grid-template-columns: 1fr; } .settings-layout { grid-template-columns: 1fr; } .sidebar { width: 64px; } .sidebar .nav-item span:not(.nav-icon), .sidebar .nav-section-title, .sidebar .user-info, .sidebar .logo-text, .sidebar .logo-badge { display: none; } .sidebar-logo { padding: 16px 12px; } .sidebar-nav { padding: 8px 8px; } .nav-item { padding: 8px; justify-content: center; } .nav-item .nav-count { display: none; } }
+
+/* ===== DESIGN SYSTEM SECTION ===== */
+.ds-section { padding: 32px; border-bottom: 1px solid var(--border-subtle); }
+.ds-section h2 { font-size: 20px; font-weight: 600; letter-spacing: -0.3px; margin-bottom: 24px; color: var(--text-primary); }
+.ds-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.ds-color { padding: 20px; border-radius: var(--radius-lg); display: flex; flex-direction: column; gap: 4px; }
+.ds-color .ds-name { font-size: 13px; font-weight: 500; }
+.ds-color .ds-hex { font-size: 11px; opacity: 0.7; font-family: 'JetBrains Mono', monospace; }
+.ds-typo { padding: 8px 0; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: baseline; gap: 16px; }
+.ds-typo .ds-sample { flex: 1; }
+.ds-typo .ds-meta { font-size: 11px; color: var(--text-muted); min-width: 160px; text-align: right; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg-surface); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-default); }
+</style>
+</head>
+<body>
+
+<div class="mockup-label"><span class="dot"></span> Maquette Haute-Fidélité — PaiementPro v1.0</div>
+
+<div class="app">
+
+<!-- === SIDEBAR === -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">💰</div>
+    <div>
+      <div class="logo-text">PaiementPro</div>
+      <div class="logo-badge">beta</div>
+    </div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <div class="nav-section-title">Général</div>
+      <a class="nav-item active"><span class="nav-icon">📊</span><span>Tableau de bord</span><span class="nav-count">12</span></a>
+      <a class="nav-item"><span class="nav-icon">👥</span><span>Clients</span><span class="nav-count">48</span></a>
+      <a class="nav-item"><span class="nav-icon">📋</span><span>Devis</span><span class="nav-count">6</span></a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">Facturation</div>
+      <a class="nav-item"><span class="nav-icon">📄</span><span>Factures</span><span class="nav-count">23</span></a>
+      <a class="nav-item"><span class="nav-icon">🔗</span><span>Liens de paiement</span><span class="nav-count">8</span></a>
+      <a class="nav-item"><span class="nav-icon">💳</span><span>Centre de paiements</span></a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">Projets</div>
+      <a class="nav-item"><span class="nav-icon">🚀</span><span>Projets</span><span class="nav-count">15</span></a>
+      <a class="nav-item"><span class="nav-icon">📧</span><span>Automatisation emails</span></a>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-title">Système</div>
+      <a class="nav-item"><span class="nav-icon">🔔</span><span>Notifications</span><span class="nav-count">3</span></a>
+      <a class="nav-item"><span class="nav-icon">⚙️</span><span>Paramètres</span></a>
+    </div>
+  </nav>
+  <div class="sidebar-user">
+    <div class="avatar">MB</div>
+    <div class="user-info">
+      <div class="user-name">Michel Bengana</div>
+      <div class="user-plan">Plan Pro · RDC</div>
+    </div>
+  </div>
+</aside>
+
+<!-- === MAIN === -->
+<main class="main">
+
+  <!-- ====== DESIGN SYSTEM SECTION ====== -->
+  <div class="ds-section">
+    <h2>🎨 Design System — Tokens & Composants</h2>
+
+    <!-- Colors -->
+    <div class="ds-grid" style="margin-bottom:32px;">
+      <div class="ds-color" style="background:#08090a; border:1px solid rgba(255,255,255,0.08);">
+        <span class="ds-name" style="color:#f7f8f8;">Bg Deep</span>
+        <span class="ds-hex" style="color:#8a8f98;">#08090a</span>
+      </div>
+      <div class="ds-color" style="background:#0f1011; border:1px solid rgba(255,255,255,0.08);">
+        <span class="ds-name" style="color:#f7f8f8;">Bg Panel</span>
+        <span class="ds-hex" style="color:#8a8f98;">#0f1011</span>
+      </div>
+      <div class="ds-color" style="background:#191a1b; border:1px solid rgba(255,255,255,0.08);">
+        <span class="ds-name" style="color:#f7f8f8;">Bg Surface</span>
+        <span class="ds-hex" style="color:#8a8f98;">#191a1b</span>
+      </div>
+      <div class="ds-color" style="background:#5e6ad2; border:1px solid rgba(255,255,255,0.1);">
+        <span class="ds-name" style="color:#fff;">Purple Brand</span>
+        <span class="ds-hex" style="color:rgba(255,255,255,0.7);">#5e6ad2</span>
+      </div>
+      <div class="ds-color" style="background:#828fff; border:1px solid rgba(255,255,255,0.1);">
+        <span class="ds-name" style="color:#fff;">Purple Hover</span>
+        <span class="ds-hex" style="color:rgba(255,255,255,0.7);">#828fff</span>
+      </div>
+      <div class="ds-color" style="background:#10b981; border:1px solid rgba(255,255,255,0.1);">
+        <span class="ds-name" style="color:#fff;">Success</span>
+        <span class="ds-hex" style="color:rgba(255,255,255,0.7);">#10b981</span>
+      </div>
+      <div class="ds-color" style="background:#f59e0b; border:1px solid rgba(255,255,255,0.1);">
+        <span class="ds-name" style="color:#fff;">Warning</span>
+        <span class="ds-hex" style="color:rgba(255,255,255,0.7);">#f59e0b</span>
+      </div>
+      <div class="ds-color" style="background:#ef4444; border:1px solid rgba(255,255,255,0.1);">
+        <span class="ds-name" style="color:#fff;">Danger</span>
+        <span class="ds-hex" style="color:rgba(255,255,255,0.7);">#ef4444</span>
+      </div>
+    </div>
+
+    <!-- Typography -->
+    <h3 style="font-size:14px; font-weight:600; margin-bottom:12px; color:var(--text-secondary);">Typographie</h3>
+    <div class="ds-typo">
+      <div class="ds-sample" style="font-size:32px; font-weight:600; letter-spacing:-0.7px;">Heading XL</div>
+      <div class="ds-meta">Inter 600 · 32px · -0.7px letter-spacing</div>
+    </div>
+    <div class="ds-typo">
+      <div class="ds-sample" style="font-size:24px; font-weight:500; letter-spacing:-0.3px;">Heading Large</div>
+      <div class="ds-meta">Inter 500 · 24px · -0.3px</div>
+    </div>
+    <div class="ds-typo">
+      <div class="ds-sample" style="font-size:16px; font-weight:500;">Body Medium</div>
+      <div class="ds-meta">Inter 500 · 16px</div>
+    </div>
+    <div class="ds-typo">
+      <div class="ds-sample" style="font-size:14px; font-weight:400; color:#d0d6e0;">Body Regular</div>
+      <div class="ds-meta" style="color:#62666d;">Inter 400 · 14px · #d0d6e0</div>
+    </div>
+    <div class="ds-typo">
+      <div class="ds-sample" style="font-size:13px; font-weight:400; color:#8a8f98;">Body Secondary</div>
+      <div class="ds-meta" style="color:#62666d;">Inter 400 · 13px · #8a8f98</div>
+    </div>
+    <div class="ds-typo">
+      <div class="ds-sample" style="font-size:11px; font-weight:500; color:#62666d; text-transform:uppercase; letter-spacing:0.6px;">LABEL</div>
+      <div class="ds-meta" style="color:#62666d;">Inter 500 · 11px · uppercase · 0.6px</div>
+    </div>
+
+    <!-- Buttons -->
+    <h3 style="font-size:14px; font-weight:600; margin-top:24px; margin-bottom:12px; color:var(--text-secondary);">Boutons</h3>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-primary">➕ Nouvelle facture</button>
+      <button class="btn btn-ghost">📋 Créer un devis</button>
+      <button class="btn btn-ghost">🔗 Lien de paiement</button>
+      <button class="btn btn-sm" style="background:var(--purple);color:#fff;">Small Primary</button>
+      <button class="btn btn-sm btn-ghost">Small Ghost</button>
+      <button class="btn-icon">🔔</button>
+    </div>
+
+    <!-- Badges -->
+    <h3 style="font-size:14px; font-weight:600; margin-top:24px; margin-bottom:12px; color:var(--text-secondary);">Badges</h3>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <span class="badge badge-success">● Payée</span>
+      <span class="badge badge-warning">● En attente</span>
+      <span class="badge badge-danger">● Impayée</span>
+      <span class="badge badge-info">● Envoyée</span>
+      <span class="badge badge-neutral">Brouillon</span>
+      <span class="badge badge-purple">● Partiellement payée</span>
+    </div>
+  </div>
+
+  <!-- ====== DASHBOARD ====== -->
+  <div class="main-header">
+    <div class="main-header-left">
+      <h1>Tableau de bord</h1>
+      <p>Vue d'ensemble de votre activité — Juillet 2026</p>
+    </div>
+    <div class="main-header-right">
+      <button class="btn btn-ghost">📅 Cette semaine</button>
+      <button class="btn btn-primary">➕ Nouvelle facture</button>
+      <button class="btn-icon">🔔</button>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon purple">💰</div>
+      <div class="stat-label">Chiffre d'affaires</div>
+      <div class="stat-value"><span class="currency">$</span>12,450</div>
+      <div class="stat-change up">↑ 23% vs mois dernier</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">✅</div>
+      <div class="stat-label">Paiements reçus</div>
+      <div class="stat-value">18</div>
+      <div class="stat-change up">↑ 5 ce mois</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon yellow">⏳</div>
+      <div class="stat-label">Paiements en attente</div>
+      <div class="stat-value">7</div>
+      <div class="stat-change down">— $3,200</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon blue">📊</div>
+      <div class="stat-label">Projets en cours</div>
+      <div class="stat-value">12</div>
+      <div class="stat-change up">↑ 2 nouveaux</div>
+    </div>
+  </div>
+
+  <!-- Content Grid -->
+  <div class="content-grid">
+    <!-- Recent Invoices -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">📄 Dernières factures</span>
+        <button class="btn btn-sm btn-ghost">Voir tout →</button>
+      </div>
+      <div class="table-container">
+        <table class="table">
+          <thead>
+            <tr><th>Client</th><th>Montant</th><th>Date</th><th>Statut</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="client-name">Sophie Kamanzi</span><br><span style="font-size:11px;color:var(--text-muted);">Kivu Digital</span></td>
+              <td class="amount">$850</td>
+              <td>22 juil. 2026</td>
+              <td><span class="badge badge-success">● Payée</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-name">Jean-Pierre Mbala</span><br><span style="font-size:11px;color:var(--text-muted);">Mbala & Associés</span></td>
+              <td class="amount">$1,200</td>
+              <td>20 juil. 2026</td>
+              <td><span class="badge badge-warning">● En attente</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-name">Grace Mukwege</span><br><span style="font-size:11px;color:var(--text-muted);">MukWeb Agency</span></td>
+              <td class="amount">$2,450</td>
+              <td>18 juil. 2026</td>
+              <td><span class="badge badge-success">● Payée</span></td>
+            </tr>
+            <tr>
+              <td><span class="client-name">Patrick Ntumba</span><br><span style="font-size:11px;color:var(--text-muted);">Ntumba Consulting</span></td>
+              <td class="amount">$600</td>
+              <td>15 juil. 2026</td>
+              <td><span class="badge badge-danger">● Impayée</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">⚡ Activité récente</span>
+        <button class="btn btn-sm btn-ghost">Tout →</button>
+      </div>
+      <ul class="activity-list">
+        <li class="activity-item">
+          <div class="activity-dot green"></div>
+          <div class="activity-content">
+            <div class="activity-text">Paiement confirmé — <strong>$850</strong> de Sophie Kamanzi</div>
+            <div class="activity-time">Il y a 12 min</div>
+          </div>
+        </li>
+        <li class="activity-item">
+          <div class="activity-dot blue"></div>
+          <div class="activity-content">
+            <div class="activity-text">Facture <strong>#FAC-2026-042</strong> consultée par Jean-Pierre</div>
+            <div class="activity-time">Il y a 2h</div>
+          </div>
+        </li>
+        <li class="activity-item">
+          <div class="activity-dot yellow"></div>
+          <div class="activity-content">
+            <div class="activity-text">Relance automatique envoyée à <strong>Patrick Ntumba</strong></div>
+            <div class="activity-time">Il y a 3h</div>
+          </div>
+        </li>
+        <li class="activity-item">
+          <div class="activity-dot purple"></div>
+          <div class="activity-content">
+            <div class="activity-text">Projet <strong>Site Web — Kivu Digital</strong> passé à 75%</div>
+            <div class="activity-time">Il y a 5h</div>
+          </div>
+        </li>
+        <li class="activity-item">
+          <div class="activity-dot green"></div>
+          <div class="activity-content">
+            <div class="activity-text">Nouveau client : <strong>Marie-Claire Uwimana</strong> — Bujumbura</div>
+            <div class="activity-time">Il y a 1 jour</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ====== INVOICE CREATION SECTION ====== -->
+  <div class="ds-section">
+    <h2>📄 Création de facture</h2>
+    <div class="invoice-form">
+      <div class="form-section">
+        <h3>Informations client</h3>
+        <div class="input-group">
+          <label class="input-label">Client</label>
+          <select class="input">
+            <option>Sélectionner un client</option>
+            <option>Sophie Kamanzi — Kivu Digital</option>
+            <option>Jean-Pierre Mbala — Mbala & Associés</option>
+            <option>Grace Mukwege — MukWeb Agency</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="input-group">
+            <label class="input-label">Email</label>
+            <input class="input" value="sophie@kivudigital.cd" placeholder="client@exemple.com">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Téléphone</label>
+            <input class="input" value="+243 812 345 678" placeholder="+243 XXX XXX XXX">
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Adresse</label>
+          <input class="input" value="Av. de l'Indépendance, 45, Goma, RDC">
+        </div>
+      </div>
+      <div class="form-section">
+        <h3>Détails de la facture</h3>
+        <div class="form-row">
+          <div class="input-group">
+            <label class="input-label">Numéro</label>
+            <input class="input" value="FAC-2026-048">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Date d'émission</label>
+            <input class="input" type="date" value="2026-07-22">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="input-group">
+            <label class="input-label">Échéance</label>
+            <input class="input" type="date" value="2026-08-21">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Devise</label>
+            <select class="input">
+              <option>USD ($)</option>
+              <option>CDF</option>
+              <option>EUR (€)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Line items -->
+    <div class="form-section" style="margin-top:16px;">
+      <h3>Produits / Services</h3>
+      <div class="line-items">
+        <div class="line-item-row" style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;">
+          <span>Description</span><span>Quantité</span><span>Prix unit.</span><span>Total</span><span></span>
+        </div>
+        <div class="line-item-row">
+          <input value="Création site web vitrine — Kivu Digital">
+          <input value="1">
+          <input value="$ 850">
+          <input value="$ 850" style="font-weight:600;">
+          <button class="remove-btn">✕</button>
+        </div>
+        <div class="line-item-row">
+          <input value="Hébergement + domaine (1 an)">
+          <input value="1">
+          <input value="$ 120">
+          <input value="$ 120" style="font-weight:600;">
+          <button class="remove-btn">✕</button>
+        </div>
+        <div class="line-item-row">
+          <input value="Formation CMS (3h)">
+          <input value="1">
+          <input value="$ 150">
+          <input value="$ 150" style="font-weight:600;">
+          <button class="remove-btn">✕</button>
+        </div>
+        <button class="btn btn-sm btn-ghost" style="margin-top:8px;">➕ Ajouter une ligne</button>
+      </div>
+
+      <div style="margin-top:16px;border-top:1px solid var(--border-subtle);padding-top:12px;display:flex;justify-content:flex-end;gap:24px;">
+        <div style="text-align:right;">
+          <div style="font-size:13px;color:var(--text-tertiary);">Sous-total</div>
+          <div style="font-size:15px;font-weight:500;color:var(--text-primary);">$1,120</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:13px;color:var(--text-tertiary);">TVA (16%)</div>
+          <div style="font-size:15px;font-weight:500;color:var(--text-primary);">$179.20</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:13px;color:var(--text-tertiary);">Remise</div>
+          <div style="font-size:15px;font-weight:500;color:var(--success);">— $0</div>
+        </div>
+        <div style="text-align:right;min-width:120px;">
+          <div style="font-size:13px;color:var(--text-tertiary);">Total</div>
+          <div style="font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:-0.5px;">$1,299.20</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:8px;margin-top:16px;justify-content:flex-end;">
+      <button class="btn btn-ghost">📄 Aperçu PDF</button>
+      <button class="btn btn-ghost">💾 Enregistrer brouillon</button>
+      <button class="btn btn-primary">📨 Envoyer la facture</button>
+    </div>
+  </div>
+
+  <!-- ====== PAYMENT LINK SECTION ====== -->
+  <div class="ds-section">
+    <h2>🔗 Générateur de lien de paiement</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div class="form-section">
+        <h3>Paramètres du lien</h3>
+        <div class="input-group">
+          <label class="input-label">Nom du paiement</label>
+          <input class="input" value="Accompte Site Web — Kivu Digital">
+        </div>
+        <div class="form-row">
+          <div class="input-group">
+            <label class="input-label">Montant</label>
+            <input class="input" value="500">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Devise</label>
+            <select class="input"><option>USD ($)</option><option>CDF</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="input-group">
+            <label class="input-label">Date d'expiration</label>
+            <input class="input" type="date" value="2026-08-22">
+          </div>
+          <div class="input-group">
+            <label class="input-label">Paiements max.</label>
+            <input class="input" value="1">
+          </div>
+        </div>
+        <div class="input-group">
+          <label class="input-label">Type</label>
+          <select class="input">
+            <option>Paiement unique</option>
+            <option>Paiement récurrent (abonnement)</option>
+            <option>Paiement partiel / acompte</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label class="input-label">URL de redirection (après paiement)</label>
+          <input class="input" placeholder="https://kivudigital.cd/merci">
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:16px;">
+          <button class="btn btn-primary">🔗 Générer le lien</button>
+          <button class="btn btn-ghost">💾 Sauvegarder</button>
+        </div>
+      </div>
+
+      <div class="payment-link-preview">
+        <div style="font-size:13px;color:var(--text-tertiary);margin-bottom:4px;">Aperçu du lien de paiement</div>
+        <div class="amount-display"><span class="currency">$</span>500<span class="currency">.00</span></div>
+        <div style="font-size:14px;color:var(--text-secondary);">Accompte Site Web — Kivu Digital</div>
+        <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">Expire le 22 août 2026</div>
+        <div class="link-field">
+          <input value="https://paiementpro.cd/pay/8f7a2b1e" readonly>
+          <button class="btn btn-sm btn-primary">📋 Copier</button>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;">
+          <button class="btn btn-sm btn-ghost">📧 Partager par email</button>
+          <button class="btn btn-sm btn-ghost">💬 WhatsApp</button>
+        </div>
+        <div class="qr-placeholder">📱 QR Code</div>
+        <div style="display:flex;gap:16px;justify-content:center;font-size:12px;color:var(--text-muted);">
+          <span>👁️ 24 consultations</span>
+          <span>💳 2 paiements</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== PROJECT TRACKING SECTION ====== -->
+  <div class="ds-section">
+    <h2>🚀 Suivi de projet</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Site Web — Kivu Digital</span>
+          <span class="badge badge-info">En cours</span>
+        </div>
+        <div style="display:flex;gap:16px;font-size:13px;color:var(--text-tertiary);margin-bottom:12px;">
+          <span>👤 Sophie Kamanzi</span>
+          <span>📅 Livraison : 15 août 2026</span>
+          <span>📁 8 documents</span>
+        </div>
+        <div class="project-progress">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-tertiary);margin-bottom:4px;">
+            <span>Progression</span><span>75%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:75%;"></div>
+          </div>
+        </div>
+        <div class="progress-steps">
+          <div class="step completed"><div class="step-dot">✓</div><span class="step-label">Nouveau projet</span></div>
+          <div class="step completed"><div class="step-dot">✓</div><span class="step-label">Analyse</span></div>
+          <div class="step completed"><div class="step-dot">✓</div><span class="step-label">Planification</span></div>
+          <div class="step completed"><div class="step-dot">✓</div><span class="step-label">En cours</span></div>
+          <div class="step current"><div class="step-dot">●</div><span class="step-label">1ère livraison</span></div>
+          <div class="step"><div class="step-dot"></div><span class="step-label">Révision</span></div>
+          <div class="step"><div class="step-dot"></div><span class="step-label">Livré</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">📝 Commentaires récents</span>
+          <span class="badge badge-neutral">+3 nouveaux</span>
+        </div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="activity-content">
+              <div class="activity-text"><strong>Sophie :</strong> "Le design de la page d'accueil est parfait !"</div>
+              <div class="activity-time">Il y a 2h · Pièce jointe : maquette-v2.png</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-content">
+              <div class="activity-text"><strong>Michel :</strong> "J'ai intégré les retours sur la section services."</div>
+              <div class="activity-time">Il y a 5h</div>
+            </div>
+          </div>
+          <div class="activity-item">
+            <div class="activity-content">
+              <div class="activity-text"><strong>Sophie :</strong> "Pouvez-vous ajouter le logo client dans le footer ?"</div>
+              <div class="activity-time">Hier à 14:30</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== EMAIL AUTOMATION SECTION ====== -->
+  <div class="ds-section">
+    <h2>📧 Automatisation des emails</h2>
+    
+    <div class="tabs">
+      <button class="tab active">Tous les modèles</button>
+      <button class="tab">Projet</button>
+      <button class="tab">Facturation</button>
+      <button class="tab">Relances</button>
+      <button class="tab">Personnalisé</button>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+      <div class="email-template-card">
+        <div class="template-icon" style="background:var(--success-bg);color:var(--success);">🎉</div>
+        <div class="template-info">
+          <div class="template-name">Bienvenue nouveau client</div>
+          <div class="template-desc">Envoyé automatiquement à l'ajout d'un client</div>
+          <div class="template-stats">
+            <span>📤 43 envois</span>
+            <span>👁️ 91% ouverts</span>
+            <span>✅ Actif</span>
+          </div>
+        </div>
+      </div>
+      <div class="email-template-card">
+        <div class="template-icon" style="background:var(--info-bg);color:var(--info);">🚀</div>
+        <div class="template-info">
+          <div class="template-name">Projet créé</div>
+          <div class="template-desc">Déclenché à la création d'un projet</div>
+          <div class="template-stats">
+            <span>📤 18 envois</span>
+            <span>👁️ 88% ouverts</span>
+            <span>✅ Actif</span>
+          </div>
+        </div>
+      </div>
+      <div class="email-template-card">
+        <div class="template-icon" style="background:var(--success-bg);color:var(--success);">💳</div>
+        <div class="template-info">
+          <div class="template-name">Paiement reçu</div>
+          <div class="template-desc">Confirmé immédiatement après un paiement</div>
+          <div class="template-stats">
+            <span>📤 22 envois</span>
+            <span>👁️ 100% ouverts</span>
+            <span>✅ Actif</span>
+          </div>
+        </div>
+      </div>
+      <div class="email-template-card">
+        <div class="template-icon" style="background:var(--purple-light);color:var(--purple-hover);">📄</div>
+        <div class="template-info">
+          <div class="template-name">Facture envoyée</div>
+          <div class="template-desc">Envoyé avec chaque facture</div>
+          <div class="template-stats">
+            <span>📤 34 envois</span>
+            <span>👁️ 85% ouverts</span>
+            <span>✅ Actif</span>
+          </div>
+        </div>
+      </div>
+      <div class="email-template-card">
+        <div class="template-icon" style="background:var(--warning-bg);color:var(--warning);">⏰</div>
+        <div class="template-info">
+          <div class="template-name">Paiement en attente</div>
+          <div class="template-desc">Rappel J+3 après échéance</div>
+          <div class="template-stats">
+            <span>📤 12 envois</span>
+            <span>👁️ 75% ouverts</span>
+            <span>⚠️ 2 relances automatiques</span>
+          </div>
+        </div>
+      </div>
+      <div class="email-template-card">
+        <div class="template-icon" style="background:var(--danger-bg);color:var(--danger);">⚠️</div>
+        <div class="template-info">
+          <div class="template-name">Relance impayé</div>
+          <div class="template-desc">J+7, J+14, J+21 automatiques</div>
+          <div class="template-stats">
+            <span>📤 8 envois</span>
+            <span>👁️ 62% ouverts</span>
+            <span>🔄 Séquencé</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Workflow Automation -->
+    <h3 style="font-size:14px;font-weight:600;margin-top:32px;margin-bottom:12px;color:var(--text-secondary);">🔄 Moteur de Workflow Automatisé</h3>
+    <div class="workflow-canvas">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <!-- Trigger -->
+        <div class="workflow-node" style="border-color:var(--warning);">
+          <div class="node-icon" style="background:var(--warning-bg);color:var(--warning);">⚡</div>
+          <div class="node-label">Paiement reçu</div>
+          <span class="badge badge-warning">DÉCLENCHEUR</span>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <!-- Condition -->
+        <div class="workflow-node" style="border-color:var(--info);">
+          <div class="node-icon" style="background:var(--info-bg);color:var(--info);">🔀</div>
+          <div class="node-label">Montant complet ?</div>
+          <span class="badge badge-info">CONDITION</span>
+        </div>
+        <div class="workflow-arrow">→ Oui</div>
+        <!-- Action 1 -->
+        <div class="workflow-node" style="border-color:var(--success);">
+          <div class="node-icon" style="background:var(--success-bg);color:var(--success);">📧</div>
+          <div class="node-label">Email : "Merci pour votre paiement"</div>
+          <span class="badge badge-success">ACTION</span>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <!-- Action 2 -->
+        <div class="workflow-node" style="border-color:var(--success);">
+          <div class="node-icon" style="background:var(--success-bg);color:var(--success);">📊</div>
+          <div class="node-label">MàJ statut projet → "En cours"</div>
+          <span class="badge badge-success">ACTION</span>
+        </div>
+        <div class="workflow-arrow">→</div>
+        <!-- Action 3 -->
+        <div class="workflow-node" style="border-color:var(--purple);">
+          <div class="node-icon" style="background:var(--purple-light);color:var(--purple-hover);">📝</div>
+          <div class="node-label">Créer tâche : "Contacter client"</div>
+          <span class="badge badge-purple">TÂCHE</span>
+        </div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:8px;">
+        <button class="btn btn-sm btn-primary">➕ Ajouter une action</button>
+        <button class="btn btn-sm btn-ghost">🔀 Ajouter condition</button>
+        <button class="btn btn-sm btn-ghost">💾 Sauvegarder le workflow</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SETTINGS SECTION ====== -->
+  <div class="ds-section">
+    <h2>⚙️ Paramètres</h2>
+    <div class="settings-layout">
+      <div class="settings-nav">
+        <div class="settings-nav-item active">🎨 Apparence</div>
+        <div class="settings-nav-item">📧 Signature email</div>
+        <div class="settings-nav-item">💰 TVA & Devise</div>
+        <div class="settings-nav-item">🔢 Numérotation</div>
+        <div class="settings-nav-item">🌐 Domaine</div>
+        <div class="settings-nav-item">📮 SMTP</div>
+        <div class="settings-nav-item">💳 API de paiement</div>
+        <div class="settings-nav-item">📝 Modèles d'emails</div>
+      </div>
+      <div>
+        <div class="form-section" style="margin-bottom:16px;">
+          <h3>Identité visuelle</h3>
+          <div class="form-row">
+            <div class="input-group">
+              <label class="input-label">Logo</label>
+              <div style="border:1px dashed var(--border-default);border-radius:var(--radius-lg);padding:20px;text-align:center;color:var(--text-muted);font-size:13px;cursor:pointer;">
+                🖼️ Cliquez ou glissez votre logo (PNG, SVG, max 2MB)
+              </div>
+            </div>
+            <div class="input-group">
+              <label class="input-label">Couleur principale</label>
+              <div class="color-swatches">
+                <div class="color-swatch active" style="background:#5e6ad2;"></div>
+                <div class="color-swatch" style="background:#3b82f6;"></div>
+                <div class="color-swatch" style="background:#10b981;"></div>
+                <div class="color-swatch" style="background:#f59e0b;"></div>
+                <div class="color-swatch" style="background:#ef4444;"></div>
+                <div class="color-swatch" style="background:#8b5cf6;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-section" style="margin-bottom:16px;">
+          <h3>Configuration</h3>
+          <div class="form-row">
+            <div class="input-group">
+              <label class="input-label">Devise par défaut</label>
+              <select class="input"><option>USD ($)</option><option>CDF (FC)</option><option>EUR (€)</option></select>
+            </div>
+            <div class="input-group">
+              <label class="input-label">Fuseau horaire</label>
+              <select class="input"><option>Africa/Lubumbashi (CAT, UTC+2)</option></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="input-group">
+              <label class="input-label">TVA (%)</label>
+              <input class="input" value="16">
+            </div>
+            <div class="input-group">
+              <label class="input-label">Langue</label>
+              <select class="input"><option>Français</option><option>English</option></select>
+            </div>
+          </div>
+        </div>
+        <button class="btn btn-primary">💾 Enregistrer les modifications</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== NOTIFICATIONS SECTION ====== -->
+  <div class="ds-section" style="border-bottom:none;">
+    <h2>🔔 Notifications en temps réel</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Notifications importantes</span>
+          <span class="badge badge-danger">3 non lues</span>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon" style="background:var(--success-bg);color:var(--success);">💳</div>
+          <div class="notif-content">
+            <div class="notif-text"><strong>Paiement reçu</strong> — Sophie Kamanzi · <strong>$850</strong></div>
+            <div class="notif-time">Il y a 12 min</div>
+          </div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon" style="background:var(--info-bg);color:var(--info);">👁️</div>
+          <div class="notif-content">
+            <div class="notif-text"><strong>Facture consultée</strong> — Jean-Pierre Mbala a ouvert #FAC-042</div>
+            <div class="notif-time">Il y a 2h</div>
+          </div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon" style="background:var(--purple-light);color:var(--purple-hover);">📧</div>
+          <div class="notif-content">
+            <div class="notif-text"><strong>Email ouvert</strong> — Patrick Ntumba a lu la relance de paiement</div>
+            <div class="notif-time">Il y a 3h</div>
+          </div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon" style="background:var(--success-bg);color:var(--success);">👥</div>
+          <div class="notif-content">
+            <div class="notif-text"><strong>Nouveau client</strong> — Marie-Claire Uwimana ajoutée</div>
+            <div class="notif-time">Il y a 1 jour</div>
+          </div>
+        </div>
+        <div class="notif-item">
+          <div class="notif-icon" style="background:var(--danger-bg);color:var(--danger);">❌</div>
+          <div class="notif-content">
+            <div class="notif-text"><strong>Erreur de paiement</strong> — Transaction #TXN-239 refusée par la banque</div>
+            <div class="notif-time">Il y a 2 jours</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">Types de notifications</span>
+        </div>
+        <div style="display:grid;gap:8px;">
+          <label class="nav-item" style="cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--purple);"> 💳 Paiement reçu</label>
+          <label class="nav-item" style="cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--purple);"> 👁️ Facture consultée</label>
+          <label class="nav-item" style="cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--purple);"> ✅ Facture payée</label>
+          <label class="nav-item" style="cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--purple);"> 🚀 Projet mis à jour</label>
+          <label class="nav-item" style="cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--purple);"> 📧 Email envoyé</label>
+          <label class="nav-item" style="cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--purple);"> 👁️ Email ouvert</label>
+          <label class="nav-item" style="cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--purple);"> 👥 Nouveau client</label>
+          <label class="nav-item" style="cursor:pointer;"><input type="checkbox" checked style="accent-color:var(--purple);"> ❌ Erreur de paiement</label>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:16px;">
+          <select class="input" style="flex:1;">
+            <option>🔔 Notifications in-app</option>
+            <option>📧 Email</option>
+            <option>💬 WhatsApp</option>
+            <option>📱 SMS</option>
+          </select>
+          <button class="btn btn-primary">💾</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"></head>
+<body style="margin:0;padding:0;background-color:#f4f5f7;font-family:Inter, system-ui, -apple-system, sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table width="600" style="max-width:100%;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+          <tr>
+            <td style="padding:40px 40px 24px;background:linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);text-align:center;">
+              <div style="font-size:48px;margin-bottom:8px;">⏰</div>
+              <h1 style="color:#ffffff;font-size:22px;font-weight:600;margin:0;">Paiement en attente</h1>
+              <p style="color:rgba(255,255,255,0.9);font-size:14px;margin:4px 0 0;">Facture {{facture_numero}}</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px 40px;">
+              <p style="font-size:16px;color:#1e1f21;margin:0 0 16px;">Bonjour <strong>{{client_nom}}</strong>,</p>
+              <p style="font-size:15px;color:#62666d;line-height:1.7;margin:0 0 20px;">
+                Nous n'avons pas encore reçu le paiement de votre facture {{facture_numero}}. 
+                Nous vous remercions de bien vouloir régulariser votre situation.
+              </p>
+
+              <table width="100%" cellpadding="0" cellspacing="0" style="background:#fefce8;border:1px solid #fde68a;border-radius:10px;margin-bottom:24px;">
+                <tr>
+                  <td style="padding:16px 20px;">
+                    <table width="100%">
+                      <tr>
+                        <td><span style="font-size:14px;color:#92400e;">Facture</span></td>
+                        <td style="text-align:right;"><span style="font-size:14px;color:#92400e;font-weight:500;">{{facture_numero}}</span></td>
+                      </tr>
+                      <tr>
+                        <td><span style="font-size:14px;color:#92400e;">Montant dû</span></td>
+                        <td style="text-align:right;"><span style="font-size:20px;font-weight:700;color:#92400e;">{{montant}} {{devise}}</span></td>
+                      </tr>
+                      <tr>
+                        <td><span style="font-size:14px;color:#92400e;">Retard</span></td>
+                        <td style="text-align:right;"><span style="font-size:14px;color:#dc2626;font-weight:500;">{{jours_retard}} jours</span></td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center">
+                    <a href="{{lien_paiement}}" style="display:inline-block;background:#5e6ad2;color:#ffffff;text-decoration:none;padding:14px 36px;border-radius:8px;font-size:15px;font-weight:500;">
+                      💳 Payer maintenant
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="font-size:13px;color:#8a8f98;margin:20px 0 0;line-height:1.5;">
+                                Si vous avez déjà effectué le paiement, ignorez ce message. 
+                                Les transactions peuvent prendre 24 à 48h pour apparaître.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:20px 40px;background:#f8f9fb;text-align:center;border-top:1px solid #eef0f2;">
+              <p style="font-size:12px;color:#8a8f98;margin:0 0 4px;">{{company_name}} · {{company_address}}</p>
+              <p style="font-size:12px;color:#8a8f98;margin:0;">
+                <a href="mailto:{{company_email}}" style="color:#5e6ad2;">{{company_email}}</a> · 
+                <a href="{{unsubscribe_url}}" style="color:#8a8f98;">Se désabonner</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

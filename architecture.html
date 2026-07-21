@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaiementPro — Architecture Système</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #020617; color: #f7f8f8; font-family: 'Inter', system-ui, sans-serif; min-height: 100vh; }
+.container { max-width: 1280px; margin: 0 auto; padding: 40px 32px; }
+.header { margin-bottom: 48px; }
+.header h1 { font-size: 48px; font-weight: 500; letter-spacing: -1.056px; color: #f7f8f8; font-feature-settings: 'cv01','ss03'; }
+.header h1 span { color: #5e6ad2; }
+.header p { font-size: 18px; font-weight: 400; color: #8a8f98; margin-top: 8px; line-height: 1.6; }
+.header .badge { display: inline-block; background: rgba(94,106,210,0.15); color: #828fff; padding: 4px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; margin-top: 12px; border: 1px solid rgba(94,106,210,0.25); }
+.card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+.card h2 { font-size: 20px; font-weight: 590; letter-spacing: -0.24px; color: #f7f8f8; margin-bottom: 20px; font-feature-settings: 'cv01','ss03'; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 24px; }
+svg { width: 100%; height: auto; }
+.layer-group { margin-bottom: 16px; }
+.layer-label { font-size: 13px; font-weight: 510; color: #8a8f98; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+.layer { display: flex; flex-wrap: wrap; gap: 8px; }
+.component { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px 16px; font-size: 13px; color: #d0d6e0; min-width: 100px; flex: 1; text-align: center; font-weight: 400; }
+.component .icon { display: block; font-size: 20px; margin-bottom: 4px; }
+.component .sub { font-size: 10px; color: #62666d; margin-top: 2px; }
+.component.cyan { border-color: rgba(34,211,238,0.3); background: rgba(8,51,68,0.4); }
+.component.emerald { border-color: rgba(52,211,153,0.3); background: rgba(6,78,59,0.4); }
+.component.violet { border-color: rgba(167,139,250,0.3); background: rgba(76,29,149,0.4); }
+.component.amber { border-color: rgba(251,191,36,0.3); background: rgba(120,53,15,0.3); }
+.component.rose { border-color: rgba(251,113,133,0.3); background: rgba(136,19,55,0.4); }
+.component.orange { border-color: rgba(251,146,60,0.3); background: rgba(251,146,60,0.15); }
+.component.slate { border-color: rgba(148,163,184,0.3); background: rgba(30,41,59,0.5); }
+.arrow-flow { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 0; color: #62666d; font-size: 12px; }
+.arrow-flow .line { flex: 1; height: 1px; background: rgba(255,255,255,0.1); }
+.arrow-flow .arrow { color: #5e6ad2; }
+@media (max-width: 768px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <div class="badge">🏗️ Architecture v1.0</div>
+  <h1>Paiement<span>Pro</span></h1>
+  <p>Architecture complète de la plateforme de gestion de paiements, facturation<br>et automatisation des communications clients.</p>
+</div>
+
+<!-- Vue d'ensemble -->
+<div class="card">
+  <h2>📐 Vue d'ensemble — Architecture 3-Tiers + Event-Driven</h2>
+  <svg viewBox="0 0 1100 640" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/>
+      </pattern>
+      <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#5e6ad2"/>
+      </marker>
+      <marker id="arrow-gray" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+      </marker>
+      <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0f172a" stop-opacity="0.6"/>
+        <stop offset="100%" stop-color="#020617" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <rect width="1100" height="640" fill="url(#bg-grad)"/>
+    <rect width="1100" height="640" fill="url(#grid)"/>
+
+    <!-- Frontend Layer -->
+    <rect x="30" y="20" width="1040" height="140" rx="12" fill="rgba(8,51,68,0.15)" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <text x="50" y="48" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">COUCHE PRÉSENTATION</text>
+    
+    <rect x="60" y="60" width="180" height="80" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="150" y="95" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="14" font-weight="500" text-anchor="middle">Web App</text>
+    <text x="150" y="115" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Next.js 14 / React</text>
+    <text x="150" y="130" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">TypeScript • Tailwind CSS</text>
+
+    <rect x="280" y="60" width="180" height="80" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="370" y="95" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="14" font-weight="500" text-anchor="middle">Design System</text>
+    <text x="370" y="115" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Radix UI + Tailwind</text>
+    <text x="370" y="130" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Dark/Light • Accessible</text>
+
+    <rect x="500" y="60" width="180" height="80" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="590" y="95" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="14" font-weight="500" text-anchor="middle">PWA</text>
+    <text x="590" y="115" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Service Workers</text>
+    <text x="590" y="130" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Offline • Push Notifications</text>
+
+    <rect x="720" y="60" width="180" height="80" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="810" y="95" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="14" font-weight="500" text-anchor="middle">API Client</text>
+    <text x="810" y="115" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">React Query</text>
+    <text x="810" y="130" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SSR • ISR • Streaming</text>
+
+    <!-- Arrows Frontend → Backend -->
+    <line x1="150" y1="140" x2="150" y2="195" stroke="#5e6ad2" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <line x1="700" y1="140" x2="700" y2="195" stroke="#5e6ad2" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="425" y="175" fill="#5e6ad2" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">HTTPS • JWT • WebSocket</text>
+
+    <!-- Backend Layer -->
+    <rect x="30" y="195" width="1040" height="190" rx="12" fill="rgba(6,78,59,0.15)" stroke="#34d399" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <text x="50" y="220" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">COUCHE API & MÉTIER</text>
+
+    <!-- API Gateway -->
+    <rect x="60" y="235" width="150" height="60" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="135" y="262" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="13" font-weight="500" text-anchor="middle">API Gateway</text>
+    <text x="135" y="280" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">NextAuth • Rate Limit</text>
+
+    <!-- Auth -->
+    <rect x="240" y="235" width="150" height="60" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="315" y="262" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="13" font-weight="500" text-anchor="middle">Auth Service</text>
+    <text x="315" y="280" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">JWT • OAuth2 • 2FA</text>
+
+    <!-- Microservices row -->
+    <rect x="420" y="235" width="150" height="60" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="495" y="260" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Billing Service</text>
+    <text x="495" y="278" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Invoices • Quotes</text>
+
+    <rect x="600" y="235" width="150" height="60" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="675" y="260" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Payment Service</text>
+    <text x="675" y="278" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Links • Transactions</text>
+
+    <rect x="780" y="235" width="150" height="60" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="855" y="260" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Project Service</text>
+    <text x="855" y="278" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Workflows • Stages</text>
+
+    <!-- Event Bus -->
+    <rect x="60" y="310" width="640" height="28" rx="4" fill="rgba(251,146,60,0.15)" stroke="#fb923c" stroke-width="1" stroke-dasharray="4,3"/>
+    <text x="380" y="329" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">EVENT BUS — RabbitMQ / Redis Streams</text>
+
+    <!-- Communication Service -->
+    <rect x="730" y="310" width="200" height="28" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+    <text x="830" y="329" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="11" font-weight="500" text-anchor="middle">📧 Communication Service</text>
+
+    <!-- Arrows Backend → Database -->
+    <line x1="315" y1="295" x2="315" y2="420" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+    <line x1="495" y1="295" x2="495" y2="420" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+    <line x1="675" y1="295" x2="675" y2="420" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+    <line x1="855" y1="295" x2="855" y2="420" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+    <!-- Database Layer -->
+    <rect x="30" y="420" width="1040" height="95" rx="12" fill="rgba(76,29,149,0.15)" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <text x="50" y="446" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">COUCHE DONNÉES</text>
+
+    <rect x="60" y="460" width="200" height="40" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="160" y="485" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="12" font-weight="500" text-anchor="middle">PostgreSQL (Primaire)</text>
+
+    <rect x="290" y="460" width="200" height="40" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="390" y="485" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Redis (Cache / Session)</text>
+
+    <rect x="520" y="460" width="200" height="40" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="620" y="485" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="12" font-weight="500" text-anchor="middle">S3 / R2 (Fichiers)</text>
+
+    <rect x="750" y="460" width="200" height="40" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="850" y="485" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="12" font-weight="500" text-anchor="middle">Elasticsearch (Search)</text>
+
+    <!-- External layer -->
+    <rect x="30" y="535" width="1040" height="85" rx="12" fill="rgba(30,41,59,0.5)" stroke="#475569" stroke-width="1.5" stroke-dasharray="8,4"/>
+    <text x="50" y="558" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="500">COUCHE EXTERNE</text>
+
+    <rect x="60" y="572" width="160" height="35" rx="6" fill="rgba(30,41,59,0.6)" stroke="#475569" stroke-width="1"/>
+    <text x="140" y="594" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Stripe / PayPal</text>
+
+    <rect x="250" y="572" width="160" height="35" rx="6" fill="rgba(30,41,59,0.6)" stroke="#475569" stroke-width="1"/>
+    <text x="330" y="594" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">Orange Money / MoMo</text>
+
+    <rect x="440" y="572" width="160" height="35" rx="6" fill="rgba(30,41,59,0.6)" stroke="#475569" stroke-width="1"/>
+    <text x="520" y="594" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">SendGrid / Mailgun</text>
+
+    <rect x="630" y="572" width="160" height="35" rx="6" fill="rgba(30,41,59,0.6)" stroke="#475569" stroke-width="1"/>
+    <text x="710" y="594" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">WhatsApp API</text>
+
+    <rect x="820" y="572" width="160" height="35" rx="6" fill="rgba(30,41,59,0.6)" stroke="#475569" stroke-width="1"/>
+    <text x="900" y="594" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" text-anchor="middle">S3 / Cloudflare R2</text>
+
+    <!-- Security -->
+    <line x1="1020" y1="20" x2="1080" y2="20" stroke="#fb7185" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="1050" y="18" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="8" text-anchor="end">SECURITY</text>
+    <text x="1050" y="635" fill="#fb7185" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="end">HTTPS • RBAC • Audit Log • Encryption at rest</text>
+  </svg>
+</div>
+
+<!-- Diagramme Flux Paiement -->
+<div class="grid-2">
+  <div class="card">
+    <h2>💳 Flux de Paiement</h2>
+    <svg viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="500" height="320" fill="transparent"/>
+      <rect x="10" y="10" width="110" height="40" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+      <text x="65" y="35" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Client</text>
+      <text x="65" y="75" fill="#22d3ee" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Lien/QR Code</text>
+
+      <line x1="120" y1="30" x2="180" y2="30" stroke="#5e6ad2" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <rect x="180" y="10" width="130" height="40" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+      <text x="245" y="35" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Payment Service</text>
+      <text x="245" y="75" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Validation + Idempotence</text>
+
+      <line x1="310" y1="30" x2="370" y2="30" stroke="#5e6ad2" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <rect x="370" y="10" width="120" height="40" rx="6" fill="rgba(30,41,59,0.6)" stroke="#475569" stroke-width="1"/>
+      <text x="430" y="35" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Stripe/MoMo</text>
+
+      <!-- Down arrow -->
+      <line x1="430" y1="50" x2="430" y2="100" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+      <!-- Event publish -->
+      <rect x="10" y="100" width="480" height="24" rx="4" fill="rgba(251,146,60,0.15)" stroke="#fb923c" stroke-width="1" stroke-dasharray="4,3"/>
+      <text x="250" y="116" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Event: payment.completed</text>
+
+      <!-- Down arrows from event bus -->
+      <line x1="130" y1="124" x2="130" y2="155" stroke="#fb923c" stroke-width="1.5"/>
+      <line x1="250" y1="124" x2="250" y2="155" stroke="#fb923c" stroke-width="1.5"/>
+      <line x1="370" y1="124" x2="370" y2="155" stroke="#fb923c" stroke-width="1.5"/>
+
+      <rect x="60" y="155" width="140" height="36" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+      <text x="130" y="177" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="10" font-weight="500" text-anchor="middle">📧 Email : Facture payée</text>
+
+      <rect x="220" y="155" width="140" height="36" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+      <text x="290" y="177" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="10" font-weight="500" text-anchor="middle">📊 MàJ Dashboard</text>
+
+      <rect x="380" y="155" width="100" height="36" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+      <text x="430" y="177" fill="#22d3ee" font-family="Inter, sans-serif" font-size="10" font-weight="500" text-anchor="middle">🔔 Notification</text>
+
+      <!-- DB write -->
+      <line x1="290" y1="191" x2="290" y2="225" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <rect x="200" y="225" width="180" height="30" rx="6" fill="rgba(76,29,149,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="290" y="245" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Transaction log (PostgreSQL)</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h2>🔄 Workflow Automatisation</h2>
+    <svg viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="0" width="500" height="320" fill="transparent"/>
+      
+      <rect x="10" y="10" width="140" height="40" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+      <text x="80" y="35" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Étape Projet</text>
+
+      <line x1="150" y1="30" x2="200" y2="30" stroke="#5e6ad2" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <rect x="200" y="10" width="140" height="40" rx="4" fill="rgba(251,146,60,0.15)" stroke="#fb923c" stroke-width="1"/>
+      <text x="270" y="35" fill="#fb923c" font-family="Inter, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Event Bus</text>
+
+      <line x1="340" y1="30" x2="390" y2="30" stroke="#5e6ad2" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <rect x="390" y="10" width="100" height="40" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+      <text x="440" y="35" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="10" font-weight="500" text-anchor="middle">Template Matcher</text>
+
+      <line x1="440" y1="50" x2="440" y2="80" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <rect x="330" y="80" width="160" height="50" rx="6" fill="rgba(6,78,59,0.4)" stroke="#34d399" stroke-width="1.5"/>
+      <text x="410" y="100" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Email Engine</text>
+      <text x="410" y="118" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">Rendu HTML + Variables</text>
+
+      <line x1="410" y1="130" x2="410" y2="160" stroke="#5e6ad2" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+      <rect x="330" y="160" width="160" height="50" rx="6" fill="rgba(136,19,55,0.4)" stroke="#fb7185" stroke-width="1.5"/>
+      <text x="410" y="180" fill="#f7f8f8" font-family="Inter, sans-serif" font-size="11" font-weight="500" text-anchor="middle">Send Service</text>
+      <text x="410" y="198" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SMTP / SendGrid / WhatsApp</text>
+
+      <line x1="410" y1="210" x2="410" y2="240" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+
+      <rect x="330" y="240" width="160" height="25" rx="4" fill="rgba(167,139,250,0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+      <text x="410" y="257" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">Tracking Log</text>
+
+      <!-- Template Preview -->
+      <rect x="10" y="80" width="200" height="60" rx="6" fill="rgba(8,51,68,0.4)" stroke="#22d3ee" stroke-width="1"/>
+      <text x="110" y="100" fill="#22d3ee" font-family="Inter, sans-serif" font-size="10" font-weight="500" text-anchor="middle">Template Email</text>
+      <text x="110" y="115" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">{{client.nom}}</text>
+      <text x="110" y="128" fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">{{projet.avancement}}%</text>
+
+      <line x1="200" y1="110" x2="330" y2="110" stroke="#22d3ee" stroke-width="1" stroke-dasharray="4,3"/>
+    </svg>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

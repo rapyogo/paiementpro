@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"></head>
+<body style="margin:0;padding:0;background-color:#f4f5f7;font-family:Inter, system-ui, -apple-system, sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+      <td align="center" style="padding:32px 16px;">
+        <table width="600" style="max-width:100%;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+          <tr>
+            <td style="padding:40px 40px 24px;background:linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);text-align:center;">
+              <div style="font-size:48px;margin-bottom:8px;">🚀</div>
+              <h1 style="color:#ffffff;font-size:22px;font-weight:600;margin:0;">{{projet_nom}}</h1>
+              <p style="color:rgba(255,255,255,0.9);font-size:14px;margin:4px 0 0;">Progression : {{progression}}%</p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px 40px;">
+              <p style="font-size:16px;color:#1e1f21;margin:0 0 16px;">Bonjour <strong>{{client_nom}}</strong>,</p>
+              <p style="font-size:15px;color:#62666d;line-height:1.7;margin:0 0 20px;">
+                {{message_personnalise}}
+              </p>
+
+              <!-- Progress bar -->
+              <table width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
+                <tr>
+                  <td style="padding:0;">
+                    <table width="100%" cellpadding="0" cellspacing="0" style="background:#eef0f2;border-radius:99px;height:8px;">
+                      <tr>
+                        <td width="{{progression}}%" style="background:linear-gradient(90deg, #5e6ad2, #828fff);border-radius:99px;height:8px;"></td>
+                        <td></td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="text-align:right;padding-top:4px;">
+                    <span style="font-size:13px;color:#5e6ad2;font-weight:600;">{{progression}}%</span>
+                    <span style="font-size:13px;color:#8a8f98;"> complété</span>
+                  </td>
+                </tr>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0" style="background:#f8f9fb;border-radius:10px;margin-bottom:24px;">
+                <tr>
+                  <td style="padding:16px 20px;">
+                    <table width="100%">
+                      <tr>
+                        <td><span style="font-size:14px;color:#8a8f98;">Étape actuelle</span></td>
+                        <td style="text-align:right;"><span style="font-size:14px;color:#1e1f21;font-weight:500;">{{etape_actuelle}}</span></td>
+                      </tr>
+                      <tr>
+                        <td><span style="font-size:14px;color:#8a8f98;">Livraison prévue</span></td>
+                        <td style="text-align:right;"><span style="font-size:14px;color:#1e1f21;font-weight:500;">{{date_livraison}}</span></td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td align="center">
+                    <a href="{{lien_projet}}" style="display:inline-block;background:#5e6ad2;color:#ffffff;text-decoration:none;padding:12px 28px;border-radius:8px;font-size:15px;font-weight:500;">
+                      👉 Suivre l'avancement
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="font-size:14px;color:#62666d;margin:24px 0 0;line-height:1.6;">
+                Restons connectés,<br>
+                <strong>L'équipe {{company_name}}</strong>
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:20px 40px;background:#f8f9fb;text-align:center;border-top:1px solid #eef0f2;">
+              <p style="font-size:12px;color:#8a8f98;margin:0;">
+                {{company_name}} · <a href="mailto:{{company_email}}" style="color:#5e6ad2;">{{company_email}}</a>
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
